@@ -1,0 +1,94 @@
+{
+  "log": { "loglevel": "warning" },
+  "inbounds": [
+    {{#each inbounds}}
+    {
+      "tag": "in-{{this.type}}-{{this.port}}",
+      "port": {{this.port}},
+      "listen": "{{this.bind}}",
+      "protocol": "{{this.type}}",
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": ["http", "tls"]
+      }
+    }{{#unless @last}},{{/unless}}
+    {{/each}}
+  ],
+  "outbounds": [
+    {{#each outbounds}}
+    {
+      "tag": "{{this.tag}}",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "{{this.address}}",
+            "port": {{this.port}},
+            "users": [
+              {
+                "id": "{{this.uuid}}",
+                "encryption": "none",
+                "flow": "{{this.flow}}"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "{{this.network}}",
+        "security": "{{this.security}}"
+        {{#if this.is_reality}},
+        "realitySettings": {
+          "show": false,
+          "fingerprint": "{{this.fingerprint}}",
+          "serverName": "{{this.sni}}",
+          "publicKey": "{{this.pbk}}",
+          "shortId": "{{this.sid}}",
+          "spiderX": "{{this.spx}}"
+        }
+        {{/if}}
+        {{#if this.is_tls}},
+        "tlsSettings": {
+          "serverName": "{{this.sni}}",
+          "fingerprint": "{{this.fingerprint}}"
+        }
+        {{/if}},
+        "wsSettings": {
+          "path": "{{this.path}}",
+          "headers": { "Host": "{{this.host}}" }
+        }
+      }{{#if this.next_tag}},
+      "proxySettings": { "tag": "{{this.next_tag}}" }{{/if}}
+    }{{#unless @last}},{{/unless}}
+    {{/each}},
+    {
+      "tag": "direct",
+      "protocol": "freedom",
+      "settings": {}
+    },
+    {
+      "tag": "block",
+      "protocol": "blackhole",
+      "settings": {}
+    }
+  ],
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      {
+        "type": "field",
+        "ip": ["geoip:private"],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "outboundTag": "out-0",
+        "network": "tcp,udp"
+      }
+    ]
+  }
+}

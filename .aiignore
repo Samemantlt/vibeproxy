@@ -1,0 +1,24 @@
+# Ignore build outputs
+/target/
+/frontend/dist/
+
+# Ignore dependency directories
+/frontend/node_modules/
+
+# Ignore system database files and lock journals
+/*.db
+/*.db-journal
+/*.db-shm
+/*.db-wal
+
+# Ignore logs
+/*.log
+/logs/
+
+# Ignore environment config secrets if any
+.env
+.env.*
+
+# Ignore platform-specific xray binary folders
+/Xray-windows-64/
+/xray/

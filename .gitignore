@@ -1,0 +1,26 @@
+# Rust build target
+/target/
+
+# SQLite databases & temp journals
+/vibeproxy.db
+/vibeproxy.db-journal
+/vibeproxy.db-shm
+/vibeproxy.db-wal
+
+# Frontend dependencies and production bundle
+/frontend/node_modules/
+/frontend/dist/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
