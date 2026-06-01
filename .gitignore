@@ -11,6 +11,11 @@
 /frontend/node_modules/
 /frontend/dist/
 
+# Xray binary assets
+/Xray-windows-64/
+/xray/
+
+
 # Operating System files
 .DS_Store
 Thumbs.db
